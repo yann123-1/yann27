@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>響應式佈局 - 整體縮小版</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 15px; /* 稍微減少外距 */
+            background-color: #7FB5FF;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* 關鍵：縮小整體容器寬度 */
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            width: 100%;
+            max-width: 600px; /* 從 800px 縮小到 600px */
+            box-sizing: border-box;
+        }
+
+        .box { border-radius: 4px; margin-bottom: 8px; }
+
+        /* 1. 頂部綠色 - 高度縮小 */
+        .header-box {
+            background-color: #B4D96C;
+            height: 120px; /* 從 150px 縮小 */
+        }
+
+        /* 2. 中間藍色容器 */
+        .middle-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .middle-box {
+            background-color: #6EBCC8;
+            height: 100px; /* 從 120px 縮小 */
+            flex: 1;
+        }
+
+        /* 3. 底部灰色容器 */
+        .footer-container {
+            display: flex;
+            gap: 8px;
+        }
+
+        .footer-box {
+            background-color: #ECECEC;
+            height: 50px; /* 從 60px 縮小 */
+            flex: 1;
+        }
+
+        /* =========================================
+           當寬度小於 480px 時：強制變為縱向
+           ========================================= */
+        @media screen and (max-width: 480px) {
+            .middle-container {
+                flex-direction: column !important;
+            }
+
+            .middle-box {
+                width: 100% !important;
+                height: 100px; /* 維持縮小後的高度 */
+                flex: none !important;
+            }
+
+            .footer-container {
+                /* 如果要照設計稿(a)，手機版維持 grid 排列比較好看 */
+                display: grid !important;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="box header-box"></div>
+
+        <div class="middle-container">
+            <div class="box middle-box"></div>
+            <div class="box middle-box"></div>
+            <div class="box middle-box"></div>
+        </div>
+
+        <div class="footer-container">
+            <div class="box footer-box"></div>
+            <div class="box footer-box"></div>
+            <div class="box footer-box"></div>
+            <div class="box footer-box"></div>
+        </div>
+    </div>
+
+</body>
+</html>
